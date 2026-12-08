@@ -1041,7 +1041,7 @@
     body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
     .nav-tabs { display:none !important; }
     .native-bottom-nav {
-      display:grid; grid-template-columns:repeat(4,1fr); gap:8px; position:fixed; left:12px; right:12px;
+      display:grid; grid-template-columns:repeat(5,1fr); gap:6px; position:fixed; left:12px; right:12px;
       bottom:calc(10px + env(safe-area-inset-bottom)); z-index:1200; padding:8px; border-radius:28px;
       background: rgba(255, 255, 255, 0.7);
       backdrop-filter: blur(24px) saturate(180%);
@@ -1251,7 +1251,174 @@
   /* Print: simplify */
   @media print {
     body { background: white; max-width: 100%; padding: 0; }
-    .header, .nav-tabs, .native-bottom-nav, .form-card, .toast, .modal-overlay, #tab-entry, #tab-export { display: none !important; }
+    .header, .nav-tabs, .native-bottom-nav, .form-card, .toast, .modal-overlay, #tab-entry, #tab-export, .slide-toolbar, .slide-dots-bar { display: none !important; }
+  }
+
+  /* ── Slide Presentation ────────────────────────────────────── */
+  .slide-deck-shell {
+    background: var(--surface); border-radius: 22px; padding: 16px;
+    border: 1px solid rgba(255,255,255,0.85);
+    box-shadow: 0 12px 34px rgba(16, 24, 20, 0.08);
+  }
+  .slide-toolbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 14px;
+  }
+  .slide-toolbar-left, .slide-toolbar-right {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .slide-counter-pill {
+    font-size: 12px; font-weight: 800; color: var(--green-dark);
+    background: var(--green-light); padding: 7px 12px; border-radius: 999px;
+    letter-spacing: 0.2px;
+  }
+  .slide-nav-btn, .slide-fs-btn {
+    appearance: none; border: 1px solid var(--border); background: #fff;
+    color: var(--text); font: inherit; font-size: 13px; font-weight: 700;
+    padding: 8px 14px; border-radius: 12px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: transform .15s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  .slide-nav-btn:hover:not(:disabled), .slide-fs-btn:hover {
+    border-color: var(--green-mid); background: #f8fbf9;
+    box-shadow: 0 4px 12px rgba(26,122,74,0.1);
+  }
+  .slide-nav-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+  .slide-fs-btn {
+    background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+    color: #fff; border-color: transparent;
+    box-shadow: 0 6px 16px rgba(26,122,74,0.22);
+  }
+  .slide-fs-btn:hover { background: linear-gradient(135deg, #1e8853 0%, var(--green-dark) 100%); color: #fff; }
+  .slide-stage-wrap {
+    position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 320px;
+    border-radius: 18px; overflow: hidden;
+    background: linear-gradient(145deg, #0d2b1c 0%, #154d30 55%, #1a663e 100%);
+    box-shadow: 0 18px 42px rgba(13, 43, 28, 0.22);
+    user-select: none;
+  }
+  .slide-card {
+    position: absolute; inset: 0; padding: 26px 32px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    color: #101814; background: #ffffff;
+    overflow-y: auto;
+  }
+  .slide-card.slide-cover {
+    background: linear-gradient(135deg, #0c291a 0%, #145334 55%, #1d7347 100%);
+    color: #fff;
+  }
+  .slide-head {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+    border-bottom: 2px solid rgba(26, 122, 74, 0.14); padding-bottom: 12px; margin-bottom: 14px;
+  }
+  .slide-cover .slide-head { border-bottom-color: rgba(255,255,255,0.16); }
+  .slide-kicker {
+    font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;
+    color: var(--green); margin-bottom: 4px;
+  }
+  .slide-cover .slide-kicker { color: #f6d57a; }
+  .slide-title { font-size: clamp(18px, 2.2vw, 28px); font-weight: 900; line-height: 1.15; letter-spacing: -0.4px; }
+  .slide-sub { font-size: 12px; color: var(--text-muted); font-weight: 600; margin-top: 3px; }
+  .slide-cover .slide-sub { color: rgba(255,255,255,0.78); }
+  .slide-badge-live {
+    font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 999px;
+    background: var(--green-light); color: var(--green-dark); white-space: nowrap;
+  }
+  .slide-cover .slide-badge-live { background: rgba(255,255,255,0.16); color: #fff; }
+  .slide-body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 14px; min-height: 0; }
+  .slide-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    font-size: 11px; font-weight: 700; color: var(--text-muted);
+    border-top: 1px solid rgba(0,0,0,0.07); padding-top: 10px; margin-top: 12px;
+  }
+  .slide-cover .slide-foot { color: rgba(255,255,255,0.72); border-top-color: rgba(255,255,255,0.14); }
+  .slide-kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .slide-kpi {
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 16px; padding: 14px 16px; backdrop-filter: blur(8px);
+  }
+  .slide-kpi-label { font-size: 11px; font-weight: 700; opacity: 0.82; text-transform: uppercase; letter-spacing: 0.4px; }
+  .slide-kpi-val { font-size: clamp(20px, 2.4vw, 30px); font-weight: 900; margin: 6px 0 2px; line-height: 1.05; }
+  .slide-kpi-note { font-size: 11px; opacity: 0.78; font-weight: 600; }
+  .slide-stock-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .slide-stock-card {
+    border-radius: 16px; padding: 16px; background: #f8fbf9;
+    border: 1px solid var(--border); border-left: 6px solid var(--green);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .slide-stock-card.rp { border-left-color: #9aa6a0; }
+  .slide-stock-card.r1 { border-left-color: #3b82f6; }
+  .slide-stock-card.r4 { border-left-color: #e85b4f; }
+  .slide-stock-name { font-size: 13px; font-weight: 800; color: var(--text-muted); }
+  .slide-stock-big { font-size: clamp(22px, 2.5vw, 32px); font-weight: 900; color: var(--text); line-height: 1; }
+  .slide-stock-tan { font-size: 12px; font-weight: 700; color: var(--green-dark); }
+  .slide-stock-meta {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    font-size: 11px; padding-top: 8px; border-top: 1px dashed var(--border);
+  }
+  .slide-stock-meta span { color: var(--text-muted); display: block; font-weight: 600; }
+  .slide-stock-meta strong { font-size: 12px; color: var(--text); }
+  .slide-bars-list { display: flex; flex-direction: column; gap: 10px; }
+  .slide-bar-row { display: grid; grid-template-columns: 110px 1fr 140px; align-items: center; gap: 12px; font-size: 12px; }
+  .slide-bar-label { font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .slide-bar-track {
+    height: 18px; background: #eef3ef; border-radius: 999px; overflow: hidden;
+    display: flex; gap: 2px; padding: 2px;
+  }
+  .slide-bar-fill-in { background: linear-gradient(90deg, #1a7a4a, #2ea86a); border-radius: 999px; height: 100%; min-width: 2px; }
+  .slide-bar-fill-out { background: linear-gradient(90deg, #dc2626, #ef6b5b); border-radius: 999px; height: 100%; min-width: 2px; }
+  .slide-bar-num { text-align: right; font-weight: 700; color: var(--text-muted); font-size: 11.5px; }
+  .slide-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .slide-table th {
+    text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px;
+    color: var(--text-muted); padding: 7px 10px; border-bottom: 2px solid var(--border);
+  }
+  .slide-table td { padding: 7px 10px; border-bottom: 1px solid #eef2ef; font-weight: 600; }
+  .slide-table tr:last-child td { border-bottom: none; }
+  .slide-pill {
+    display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800;
+  }
+  .slide-pill.masuk { background: var(--green-light); color: var(--green-dark); }
+  .slide-pill.keluar { background: var(--red-light); color: var(--red); }
+  .slide-dots-bar {
+    display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; flex-wrap: wrap;
+  }
+  .slide-dot {
+    appearance: none; border: 1px solid var(--border); background: #fff; color: var(--text-muted);
+    font: inherit; font-size: 11.5px; font-weight: 700; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+    transition: all .18s ease;
+  }
+  .slide-dot.active {
+    background: var(--green); color: #fff; border-color: var(--green);
+    box-shadow: 0 4px 12px rgba(26,122,74,0.24);
+  }
+  .slide-deck-shell:fullscreen,
+  .slide-deck-shell.slide-fullscreen-fallback {
+    position: fixed !important; inset: 0 !important; z-index: 4000 !important;
+    width: 100vw !important; height: 100vh !important; border-radius: 0 !important;
+    padding: 16px 22px !important; background: #091c12 !important; border: none !important;
+    display: flex !important; flex-direction: column !important; justify-content: space-between !important;
+  }
+  .slide-deck-shell:fullscreen .slide-toolbar,
+  .slide-deck-shell.slide-fullscreen-fallback .slide-toolbar { margin-bottom: 10px; }
+  .slide-deck-shell:fullscreen .slide-counter-pill,
+  .slide-deck-shell.slide-fullscreen-fallback .slide-counter-pill { background: rgba(255,255,255,0.14); color: #fff; }
+  .slide-deck-shell:fullscreen .slide-nav-btn,
+  .slide-deck-shell.slide-fullscreen-fallback .slide-nav-btn { background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.2); }
+  .slide-deck-shell:fullscreen .slide-stage-wrap,
+  .slide-deck-shell.slide-fullscreen-fallback .slide-stage-wrap {
+    flex: 1; min-height: 0; aspect-ratio: auto; max-width: 1400px; margin: 0 auto;
+  }
+  .slide-deck-shell:fullscreen .slide-dot,
+  .slide-deck-shell.slide-fullscreen-fallback .slide-dot { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.85); border-color: rgba(255,255,255,0.18); }
+  .slide-deck-shell:fullscreen .slide-dot.active,
+  .slide-deck-shell.slide-fullscreen-fallback .slide-dot.active { background: var(--gold); color: #101814; border-color: var(--gold); }
+  @media (max-width: 720px) {
+    .slide-stage-wrap { aspect-ratio: auto; min-height: 430px; }
+    .slide-card { position: relative; min-height: 430px; padding: 18px 16px; }
+    .slide-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .slide-stock-grid { grid-template-columns: 1fr; }
+    .slide-bar-row { grid-template-columns: 82px 1fr 98px; gap: 8px; }
   }
 
 </style>
@@ -1275,6 +1442,11 @@
       <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
       <polyline points="17 8 12 3 7 8"/>
       <line x1="12" y1="3" x2="12" y2="15"/>
+    </symbol>
+    <symbol id="ic-slaid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="3" width="20" height="14" rx="2"/>
+      <path d="M8 21h8"/><path d="M12 17v4"/>
+      <path d="M7 12l3-3 3 2 4-4"/>
     </symbol>
     <symbol id="ic-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
       <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
@@ -1366,6 +1538,7 @@
   <button class="tab-btn ripple-host" data-tab="entry" onclick="switchTab('entry')"><svg class="tab-icon"><use href="#ic-masuk"/></svg>Kemasukan</button>
   <button class="tab-btn ripple-host" data-tab="rekod" onclick="switchTab('rekod')"><svg class="tab-icon"><use href="#ic-rekod"/></svg>Rekod</button>
   <button class="tab-btn ripple-host" data-tab="export" onclick="switchTab('export')"><svg class="tab-icon"><use href="#ic-eksport"/></svg>Eksport</button>
+  <button class="tab-btn ripple-host" data-tab="slide" onclick="switchTab('slide')"><svg class="tab-icon"><use href="#ic-slaid"/></svg>Slaid</button>
 </div>
 
 <div class="native-bottom-nav">
@@ -1373,6 +1546,7 @@
   <button class="native-tab-btn ripple-host" data-tab="entry" onclick="switchTab('entry')"><svg class="tab-icon"><use href="#ic-masuk"/></svg><span>Masuk</span></button>
   <button class="native-tab-btn ripple-host" data-tab="rekod" onclick="switchTab('rekod')"><svg class="tab-icon"><use href="#ic-rekod"/></svg><span>Rekod</span></button>
   <button class="native-tab-btn ripple-host" data-tab="export" onclick="switchTab('export')"><svg class="tab-icon"><use href="#ic-eksport"/></svg><span>Eksport</span></button>
+  <button class="native-tab-btn ripple-host" data-tab="slide" onclick="switchTab('slide')"><svg class="tab-icon"><use href="#ic-slaid"/></svg><span>Slaid</span></button>
 </div>
 
 <!-- DASHBOARD -->
@@ -1501,6 +1675,26 @@
     <p class="section-title" style="color:var(--red);">⚠️ Padam Semua Data</p>
     <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">Memadam SEMUA rekod dari database. Tidak boleh dibatalkan. PIN Admin akan diminta.</p>
     <button class="submit-btn keluar" onclick="clearAllData()">🗑️ Padam Semua Rekod</button>
+  </div>
+</div>
+
+<!-- SLIDE PRESENTATION -->
+<div id="tab-slide" class="content hidden">
+  <div class="slide-deck-shell" id="slide-deck-shell">
+    <div class="slide-toolbar">
+      <div class="slide-toolbar-left">
+        <span class="slide-counter-pill" id="slide-counter">Slaid 1 / 5</span>
+        <button class="slide-nav-btn ripple-host" id="slide-prev-btn" onclick="prevSlide()">◀ Sebelum</button>
+        <button class="slide-nav-btn ripple-host" id="slide-next-btn" onclick="nextSlide()">Seterusnya ▶</button>
+      </div>
+      <div class="slide-toolbar-right">
+        <button class="slide-fs-btn ripple-host" id="slide-fs-btn" onclick="toggleSlideFullscreen()">⛶ Skrin Penuh</button>
+      </div>
+    </div>
+    <div class="slide-stage-wrap" id="slide-stage-wrap">
+      <div class="slide-card" id="slide-stage"></div>
+    </div>
+    <div class="slide-dots-bar" id="slide-dots"></div>
   </div>
 </div>
 
@@ -1656,6 +1850,7 @@ onValue(initRef, snap => {
     document.getElementById('init-r4').value = initStock.R4 || 0;
   }
   refreshStock();
+  if (!document.getElementById('tab-slide').classList.contains('hidden')) renderSlides();
   hideLoadingScreen();
 });
 
@@ -1669,6 +1864,7 @@ onValue(recsRef, snap => {
   renderRecent();
   renderFull();
   if (!document.getElementById('tab-export').classList.contains('hidden')) renderExportSummary();
+  if (!document.getElementById('tab-slide').classList.contains('hidden')) renderSlides();
   hideLoadingScreen();
 });
 
@@ -1946,7 +2142,7 @@ function renderExportSummary() {
 }
 
 // ── Window functions ──────────────────────────────────────────
-const tabs = ['dashboard','entry','rekod','export'];
+const tabs = ['dashboard','entry','rekod','export','slide'];
 let currentTab = 'dashboard';
 function haptic(ms=12){ try { if (navigator.vibrate) navigator.vibrate(ms); } catch(e){} }
 function updateLayoutMetrics() {
@@ -1999,6 +2195,7 @@ window.switchTab = (tab, opts = {}) => {
     nextContent.style.animation = '';
     if (opts.scrollTop !== false && !document.documentElement.classList.contains('standalone')) window.scrollTo({ top: 0, behavior: 'smooth' });
     if (tab === 'export') renderExportSummary();
+    if (tab === 'slide') renderSlides();
     centerActiveTabButton(tab);
     moveTabIndicator(tab);
     updateLayoutMetrics();
@@ -2376,7 +2573,338 @@ document.addEventListener('keydown', e => {
   if (!document.getElementById('detail-modal').classList.contains('hidden-modal')) window.closeDetailModal();
   else if (!document.getElementById('edit-modal').classList.contains('hidden-modal')) window.closeEditModal();
   else if (!document.getElementById('name-modal').classList.contains('hidden-modal') && userName) closeNameModal();
+  else if (document.getElementById('slide-deck-shell')?.classList.contains('slide-fullscreen-fallback')) {
+    document.getElementById('slide-deck-shell').classList.remove('slide-fullscreen-fallback');
+    updateSlideFullscreenBtn();
+  }
 });
+
+// ── Slide Presentation (Live Data) ────────────────────────────
+let currentSlideIdx = 0;
+const SLIDE_LABELS = ['Ringkasan', 'Kedudukan Stok', 'Aliran Bulanan', 'Agihan Pejabat', 'Rekod Terkini'];
+
+function fmtTan(beg) {
+  return ((Number(beg) || 0) * 25 / 1000).toLocaleString('ms-MY', { minimumFractionDigits: 1, maximumFractionDigits: 2 }) + ' tan';
+}
+function fmtSlideDate(str) {
+  if (!str) return '-';
+  const d = parseLocalDate(str);
+  return isNaN(d) ? escapeHtml(str) : d.toLocaleDateString('ms-MY', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+function buildSlidesHtml() {
+  const s = calcStock();
+  const totalBeg = (s.RP || 0) + (s.R1 || 0) + (s.R4 || 0);
+  const ms = calcMonthStats();
+  const ym = getLocalMonthStr(new Date());
+  const monthLabel = new Date().toLocaleDateString('ms-MY', { month: 'long', year: 'numeric' });
+  const nowStr = new Date().toLocaleString('ms-MY', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+  //Totals per baja
+  const totals = { RP: { in: 0, out: 0 }, R1: { in: 0, out: 0 }, R4: { in: 0, out: 0 } };
+  const byMonth = {};
+  const byPejabat = {};
+
+  allRecords.forEach(r => {
+    const q = Number(r.qty) || 0;
+    if (totals[r.baja]) totals[r.baja][r.jenis === 'masuk' ? 'in' : 'out'] += q;
+    const m = (r.tarikh || '').slice(0, 7);
+    if (m) {
+      if (!byMonth[m]) byMonth[m] = { masuk: 0, keluar: 0 };
+      byMonth[m][r.jenis === 'masuk' ? 'masuk' : 'keluar'] += q;
+    }
+    if (r.jenis === 'keluar') {
+      const pej = (r.pejabat || 'TIDAK DINYATAKAN').trim().toUpperCase();
+      if (!byPejabat[pej]) byPejabat[pej] = { qty: 0, count: 0 };
+      byPejabat[pej].qty += q;
+      byPejabat[pej].count += 1;
+    }
+  });
+
+  const slide1 = `
+    <div class="slide-card slide-cover">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker">RISDA Sarawak · Stor Baja SPUR</div>
+          <div class="slide-title">Laporan Pembentangan Stok Baja</div>
+          <div class="slide-sub">Data langsung daripada pangkalan data stor · Dikemas kini ${escapeHtml(nowStr)}</div>
+        </div>
+        <span class="slide-badge-live">● DATA LANGSUNG</span>
+      </div>
+      <div class="slide-body">
+        <div class="slide-kpi-grid">
+          <div class="slide-kpi">
+            <div class="slide-kpi-label">Jumlah Baki Stok</div>
+            <div class="slide-kpi-val">${totalBeg.toLocaleString()}</div>
+            <div class="slide-kpi-note">${fmtTan(totalBeg)} (RP + R1 + R4)</div>
+          </div>
+          <div class="slide-kpi">
+            <div class="slide-kpi-label">Masuk (${escapeHtml(ym)})</div>
+            <div class="slide-kpi-val">${ms.masuk.toLocaleString()}</div>
+            <div class="slide-kpi-note">${fmtTan(ms.masuk)}</div>
+          </div>
+          <div class="slide-kpi">
+            <div class="slide-kpi-label">Keluar (${escapeHtml(ym)})</div>
+            <div class="slide-kpi-val">${ms.keluar.toLocaleString()}</div>
+            <div class="slide-kpi-note">${fmtTan(ms.keluar)}</div>
+          </div>
+          <div class="slide-kpi">
+            <div class="slide-kpi-label">Jumlah Rekod</div>
+            <div class="slide-kpi-val">${allRecords.length.toLocaleString()}</div>
+            <div class="slide-kpi-note">Transaksi direkodkan</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Baja SPUR Sarawak · ${escapeHtml(monthLabel)}</span>
+        <span>Slaid 1 / 5 · Ringkasan Eksekutif</span>
+      </div>
+    </div>`;
+
+  const bajaMeta = [
+    { key: 'RP', label: 'Baja RP (Rock Phosphate)' },
+    { key: 'R1', label: 'Baja R1 (RISDA 1)' },
+    { key: 'R4', label: 'Baja R4 (RISDA 4)' }
+  ];
+  const slide2 = `
+    <div class="slide-card">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker">Kedudukan Inventori Semasa</div>
+          <div class="slide-title">Baki Stok Mengikut Jenis Baja (25kg / Beg)</div>
+        </div>
+        <span class="slide-badge-live">Jumlah: ${totalBeg.toLocaleString()} beg</span>
+      </div>
+      <div class="slide-body">
+        <div class="slide-stock-grid">
+          ${bajaMeta.map(b => {
+            const bal = s[b.key] || 0;
+            const ini = Number(initStock[b.key]) || 0;
+            const t = totals[b.key];
+            return `<div class="slide-stock-card ${b.key.toLowerCase()}">
+              <div class="slide-stock-name">${b.label}</div>
+              <div class="slide-stock-big">${bal.toLocaleString()} <span style="font-size:14px;font-weight:700;color:var(--text-muted)">beg</span></div>
+              <div class="slide-stock-tan">${fmtTan(bal)}</div>
+              <div class="slide-stock-meta">
+                <div><span>Baki Awal</span><strong>${ini.toLocaleString()}</strong></div>
+                <div><span>Masuk</span><strong style="color:var(--green)">+${t.in.toLocaleString()}</strong></div>
+                <div><span>Keluar</span><strong style="color:var(--red)">-${t.out.toLocaleString()}</strong></div>
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Baja SPUR Sarawak</span>
+        <span>Slaid 2 / 5 · Kedudukan Stok</span>
+      </div>
+    </div>`;
+
+  const months = Object.keys(byMonth).sort().slice(-6);
+  const maxMonthVal = Math.max(1, ...months.map(m => Math.max(byMonth[m].masuk, byMonth[m].keluar)));
+  const slide3 = `
+    <div class="slide-card">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker">Analisis Pergerakan</div>
+          <div class="slide-title">Aliran Masuk &amp; Keluar Bulanan (6 Bulan Terkini)</div>
+        </div>
+        <span class="slide-badge-live">Hijau: Masuk · Merah: Keluar</span>
+      </div>
+      <div class="slide-body">
+        ${months.length ? `<div class="slide-bars-list">
+          ${months.map(m => {
+            const d = byMonth[m];
+            const wIn = Math.round((d.masuk / maxMonthVal) * 100);
+            const wOut = Math.round((d.keluar / maxMonthVal) * 100);
+            const lbl = parseLocalDate(m + '-01').toLocaleDateString('ms-MY', { month: 'short', year: 'numeric' });
+            return `<div class="slide-bar-row">
+              <div class="slide-bar-label">${escapeHtml(lbl)}</div>
+              <div style="display:flex;flex-direction:column;gap:4px;">
+                <div class="slide-bar-track"><div class="slide-bar-fill-in" style="width:${d.masuk ? Math.max(3, wIn) : 0}%"></div></div>
+                <div class="slide-bar-track"><div class="slide-bar-fill-out" style="width:${d.keluar ? Math.max(3, wOut) : 0}%"></div></div>
+              </div>
+              <div class="slide-bar-num"><span style="color:var(--green)">+${d.masuk.toLocaleString()}</span> / <span style="color:var(--red)">-${d.keluar.toLocaleString()}</span></div>
+            </div>`;
+          }).join('')}
+        </div>` : '<p style="text-align:center;color:var(--text-muted)">Tiada rekod bulanan.</p>'}
+      </div>
+      <div class="slide-foot">
+        <span>Unit dalam beg (1,000 beg = 25 tan metrik)</span>
+        <span>Slaid 3 / 5 · Aliran Bulanan</span>
+      </div>
+    </div>`;
+
+  const topPej = Object.entries(byPejabat).sort((a, b) => b[1].qty - a[1].qty).slice(0, 6);
+  const maxPejQty = Math.max(1, ...topPej.map(([, v]) => v.qty));
+  const slide4 = `
+    <div class="slide-card">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker">Agihan Pengeluaran</div>
+          <div class="slide-title">Pejabat / Stor Penerima Tertinggi</div>
+        </div>
+        <span class="slide-badge-live">${Object.keys(byPejabat).length} lokasi direkodkan</span>
+      </div>
+      <div class="slide-body">
+        ${topPej.length ? `<div class="slide-bars-list">
+          ${topPej.map(([name, info]) => {
+            const w = Math.round((info.qty / maxPejQty) * 100);
+            return `<div class="slide-bar-row" style="grid-template-columns:170px 1fr 150px;">
+              <div class="slide-bar-label" title="${escapeHtml(name)}">${escapeHtml(name)}</div>
+              <div class="slide-bar-track"><div class="slide-bar-fill-in" style="width:${Math.max(4, w)}%"></div></div>
+              <div class="slide-bar-num">${info.qty.toLocaleString()} beg (${info.count}x)</div>
+            </div>`;
+          }).join('')}
+        </div>` : '<p style="text-align:center;color:var(--text-muted)">Tiada rekod pengeluaran.</p>'}
+      </div>
+      <div class="slide-foot">
+        <span>6 lokasi pengeluaran tertinggi sepanjang rekod</span>
+        <span>Slaid 4 / 5 · Agihan Pejabat</span>
+      </div>
+    </div>`;
+
+  const recent6 = allRecords.slice(0, 6);
+  const slide5 = `
+    <div class="slide-card">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker">Log Transaksi</div>
+          <div class="slide-title">6 Rekod Terkini Masuk &amp; Keluar</div>
+        </div>
+        <span class="slide-badge-live">Terbaru di atas</span>
+      </div>
+      <div class="slide-body" style="justify-content:flex-start;">
+        ${recent6.length ? `<table class="slide-table">
+          <thead><tr><th>Tarikh</th><th>Jenis</th><th>Baja</th><th>Kuantiti</th><th>Pejabat / Rujukan</th><th>Oleh</th></tr></thead>
+          <tbody>
+            ${recent6.map(r => {
+              const q = Number(r.qty) || 0;
+              const j = r.jenis === 'masuk' ? 'masuk' : 'keluar';
+              const refInfo = j === 'keluar'
+                ? [r.pejabat, r.sps, r.doSpur ? 'DO ' + r.doSpur : ''].filter(Boolean).join(' · ')
+                : [r.doKilang, r.ca].filter(Boolean).join(' · ');
+              return `<tr>
+                <td>${fmtSlideDate(r.tarikh)}</td>
+                <td><span class="slide-pill ${j}">${j.toUpperCase()}</span></td>
+                <td><strong>${escapeHtml(r.baja || '-')}</strong></td>
+                <td>${q.toLocaleString()} beg</td>
+                <td>${escapeHtml(refInfo || '-')}</td>
+                <td>${escapeHtml(r.oleh || '-')}</td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>` : '<p style="text-align:center;color:var(--text-muted)">Tiada rekod transaksi.</p>'}
+      </div>
+      <div class="slide-foot">
+        <span>Baja SPUR Sarawak · Kemas kini masa nyata</span>
+        <span>Slaid 5 / 5 · Rekod Terkini</span>
+      </div>
+    </div>`;
+
+  return [slide1, slide2, slide3, slide4, slide5];
+}
+
+function renderSlides() {
+  const stage = document.getElementById('slide-stage');
+  const dots = document.getElementById('slide-dots');
+  const counter = document.getElementById('slide-counter');
+  const prevBtn = document.getElementById('slide-prev-btn');
+  const nextBtn = document.getElementById('slide-next-btn');
+  if (!stage || !dots) return;
+
+  const slides = buildSlidesHtml();
+  if (currentSlideIdx >= slides.length) currentSlideIdx = slides.length - 1;
+  if (currentSlideIdx < 0) currentSlideIdx = 0;
+
+  stage.innerHTML = slides[currentSlideIdx];
+  counter.textContent = `Slaid ${currentSlideIdx + 1} / ${slides.length}`;
+  if (prevBtn) prevBtn.disabled = currentSlideIdx === 0;
+  if (nextBtn) nextBtn.disabled = currentSlideIdx === slides.length - 1;
+
+  dots.innerHTML = SLIDE_LABELS.map((lbl, idx) =>
+    `<button class="slide-dot ripple-host ${idx === currentSlideIdx ? 'active' : ''}" onclick="goToSlide(${idx})">${idx + 1}. ${lbl}</button>`
+  ).join('');
+}
+
+window.goToSlide = idx => {
+  currentSlideIdx = Math.max(0, Math.min(SLIDE_LABELS.length - 1, idx));
+  renderSlides();
+};
+window.nextSlide = () => {
+  if (currentSlideIdx < SLIDE_LABELS.length - 1) window.goToSlide(currentSlideIdx + 1);
+};
+window.prevSlide = () => {
+  if (currentSlideIdx > 0) window.goToSlide(currentSlideIdx - 1);
+};
+
+function updateSlideFullscreenBtn() {
+  const shell = document.getElementById('slide-deck-shell');
+  const btn = document.getElementById('slide-fs-btn');
+  if (!btn || !shell) return;
+  const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement || shell.classList.contains('slide-fullscreen-fallback'));
+  btn.textContent = isFs ? '✕ Keluar Skrin Penuh' : '⛶ Skrin Penuh';
+}
+
+window.toggleSlideFullscreen = async () => {
+  const shell = document.getElementById('slide-deck-shell');
+  if (!shell) return;
+  const activeFsEl = document.fullscreenElement || document.webkitFullscreenElement;
+  if (activeFsEl) {
+    if (document.exitFullscreen) await document.exitFullscreen().catch(() => {});
+    else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    shell.classList.remove('slide-fullscreen-fallback');
+    updateSlideFullscreenBtn();
+    return;
+  }
+  if (shell.classList.contains('slide-fullscreen-fallback')) {
+    shell.classList.remove('slide-fullscreen-fallback');
+    updateSlideFullscreenBtn();
+    return;
+  }
+  try {
+    if (shell.requestFullscreen) await shell.requestFullscreen();
+    else if (shell.webkitRequestFullscreen) shell.webkitRequestFullscreen();
+    else shell.classList.add('slide-fullscreen-fallback');
+  } catch {
+    shell.classList.add('slide-fullscreen-fallback');
+  }
+  updateSlideFullscreenBtn();
+};
+
+document.addEventListener('fullscreenchange', updateSlideFullscreenBtn);
+document.addEventListener('webkitfullscreenchange', updateSlideFullscreenBtn);
+
+document.addEventListener('keydown', e => {
+  if (currentTab !== 'slide') return;
+  const tag = (e.target && e.target.tagName) || '';
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  if (!document.querySelector('.modal-overlay:not(.hidden-modal)')) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); window.nextSlide(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); window.prevSlide(); }
+    else if (e.key === 'f' || e.key === 'F') { e.preventDefault(); window.toggleSlideFullscreen(); }
+  }
+});
+
+(() => {
+  const wrap = document.getElementById('slide-stage-wrap');
+  if (!wrap) return;
+  let sx = 0, sy = 0, tracking = false;
+  wrap.addEventListener('touchstart', e => {
+    const t = e.changedTouches[0];
+    sx = t.clientX; sy = t.clientY; tracking = true;
+  }, { passive: true });
+  wrap.addEventListener('touchend', e => {
+    if (!tracking) return;
+    tracking = false;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
+      e.stopPropagation();
+      if (dx < 0) window.nextSlide();
+      else window.prevSlide();
+    }
+  }, { passive: true });
+})();
 
 updateLayoutMetrics();
 setupNativeSwipeTabs();
@@ -2404,7 +2932,7 @@ function createRipple(e, host) {
   host.appendChild(r);
   setTimeout(() => r.remove(), 750);
 }
-const RIPPLE_SEL = '.tab-btn, .native-tab-btn, .submit-btn, .qty-btn, .filter-chip, .baja-btn, .type-btn, .export-btn, .delete-btn, .edit-btn, .detail-btn, .modal-btn';
+const RIPPLE_SEL = '.tab-btn, .native-tab-btn, .submit-btn, .qty-btn, .filter-chip, .baja-btn, .type-btn, .export-btn, .delete-btn, .edit-btn, .detail-btn, .modal-btn, .slide-nav-btn, .slide-dot, .slide-fs-btn';
 document.addEventListener('pointerdown', e => {
   if (e.button !== undefined && e.button !== 0) return;
   const host = e.target.closest(RIPPLE_SEL);
