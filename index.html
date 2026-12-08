@@ -1656,6 +1656,7 @@
     <h3>📥 Export ke CSV</h3>
     <p>Muat turun semua rekod dalam format CSV untuk Excel atau Google Sheets.</p>
     <button class="export-btn" onclick="exportCSV()">⬇️ Muat Turun CSV</button>
+    <button class="export-btn" style="margin-top:8px;background:rgba(255,255,255,0.16);color:#fff;border:1px solid rgba(255,255,255,0.28);" onclick="manualSheetSync()">🔄 Segerak Google Sheet Sekarang</button>
   </div>
   <p class="section-title">Ringkasan Stok</p>
   <div id="export-summary" class="rekod-list"></div>
@@ -1727,6 +1728,26 @@ let userName = localStorage.getItem('baja_username') || '';
 let appConfig = { pin_rekod: '', pin_admin: '' };
 let editingKey = null;
 let tabOutTimer = null, tabInTimer = null, toastTimer = null;
+const SHEET_SYNC_URL = 'https://script.google.com/macros/s/AKfycbymDsrWc19NCS92koput1pxV2yJtiRn-5X3yG2b0NJqxL_4Kg9tf8X2D5U5W8n5jqgI_A/exec';
+const SHEET_SYNC_TOKEN = 'SPUR_SARAWAK_SYNC_2026';
+
+function triggerSheetSync(reason = 'auto') {
+  return fetch(SHEET_SYNC_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ token: SHEET_SYNC_TOKEN, reason })
+  }).catch(() => {});
+}
+window.manualSheetSync = async () => {
+  toast('⏳ Menyegerak ke Google Sheet...', 'info');
+  try {
+    await triggerSheetSync('manual');
+    toast('✅ Permintaan segerak dihantar ke Google Sheet', 'success');
+  } catch {
+    toast('❌ Gagal segerak ke Google Sheet', 'error');
+  }
+};
 
 function getLocalDateStr(d = new Date()) {
   const y = d.getFullYear();
@@ -2293,6 +2314,7 @@ window.submitEntry = async () => {
   }
   try {
     await push(recsRef, rec);
+    triggerSheetSync('submit');
     ['field-qty','field-catatan','field-do-kilang','field-ca','field-do-spur','field-pejabat','field-sps']
       .forEach(id => { const e=document.getElementById(id); if(e) e.value = id==='field-qty'?0:''; });
     toast('✅ ' + qty.toLocaleString() + ' beg ' + currentBaja + ' direkodkan', 'success');
@@ -2362,7 +2384,7 @@ window.closeDetailModal = () => {
 window.deleteRec = async key => {
   if (!(await verifyPin('admin'))) return;
   if (!confirm('Padam rekod ini? Akan mempengaruhi semua pengguna.')) return;
-  try { await remove(ref(db,'records/'+key)); toast('Rekod dipadam','error'); }
+  try { await remove(ref(db,'records/'+key)); triggerSheetSync('delete'); toast('Rekod dipadam','error'); }
   catch(e) { toast('Gagal padam rekod','error'); }
 };
 window.openEditModal = async key => {
@@ -2427,6 +2449,7 @@ window.saveEditRec = async () => {
   }
   try {
     await update(ref(db,'records/'+editingKey), updates);
+    triggerSheetSync('edit');
     toast('✅ Rekod dikemaskini', 'success');
     window.closeEditModal();
   } catch(e) {
@@ -2442,13 +2465,13 @@ window.saveInitStock = async () => {
     R1: parseInt(document.getElementById('init-r1').value)||0,
     R4: parseInt(document.getElementById('init-r4').value)||0,
   };
-  try { await set(initRef, data); toast('✅ Baki awal disimpan untuk semua pengguna','success'); }
+  try { await set(initRef, data); triggerSheetSync('initStock'); toast('✅ Baki awal disimpan untuk semua pengguna','success'); }
   catch(e) { toast('Gagal simpan baki awal','error'); }
 };
 window.clearAllData = async () => {
   if (!(await verifyPin('admin'))) return;
   if (!confirm('Padam SEMUA rekod? Tidak boleh dibatalkan dan mempengaruhi semua pengguna.')) return;
-  try { await remove(recsRef); toast('Semua rekod telah dipadam','error'); }
+  try { await remove(recsRef); triggerSheetSync('clearAll'); toast('Semua rekod telah dipadam','error'); }
   catch(e) { toast('Gagal padam data','error'); }
 };
 window.exportCSV = () => {
