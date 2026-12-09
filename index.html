@@ -882,7 +882,8 @@
     padding:20px;
     opacity:1;
     pointer-events:auto;
-    touch-action:none;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
     backdrop-filter: blur(12px) saturate(140%);
     -webkit-backdrop-filter: blur(12px) saturate(140%);
     animation:modalFadeIn .28s ease both;
@@ -944,7 +945,9 @@
   .modal-btn-row { display:flex; gap:10px; }
   .modal-btn-row .modal-btn { margin-top:0; }
   .modal-btn-secondary { background: rgba(0,0,0,0.06); color: var(--text-muted); box-shadow:none; }
-  .edit-card, .detail-card { text-align:left; max-height:85vh; overflow-y:auto; }
+  .edit-card, .detail-card { text-align:left; max-height:85vh; overflow-y:auto; -webkit-overflow-scrolling:touch; touch-action:pan-y; }
+  .modal-close-x { position:absolute; top:14px; right:14px; width:34px; height:34px; border-radius:10px; border:none; background:rgba(26,46,30,0.08); color:var(--text); font-size:16px; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; z-index:2; }
+  .modal-close-x:active { transform:scale(0.94); }
   .edit-card h2, .detail-card h2 { text-align:center; }
   body.modal-open { overflow:hidden; }
   body.modal-open .native-bottom-nav,
@@ -1912,8 +1915,9 @@
 </div><!-- /.app-shell -->
 
 <!-- MODAL KEMASKINI PESANAN DO -->
-<div class="modal-overlay hidden-modal" id="order-modal">
-  <div class="modal-card">
+<div class="modal-overlay hidden-modal" id="order-modal" onclick="if(event.target===this)closeOrderModal()">
+  <div class="modal-card edit-card">
+    <button class="modal-close-x" onclick="closeOrderModal()" aria-label="Tutup">✕</button>
     <h2>Kemaskini Pesanan &amp; DO</h2>
     <p id="order-modal-sub" style="font-size:12px;color:var(--text-muted);margin-bottom:12px;"></p>
     <div class="desktop-row">
@@ -1938,8 +1942,9 @@
 </div>
 
 <!-- MODAL TAMBAH / KEMASKINI PT -->
-<div class="modal-overlay hidden-modal" id="pt-modal">
-  <div class="modal-card">
+<div class="modal-overlay hidden-modal" id="pt-modal" onclick="if(event.target===this)closePtModal()">
+  <div class="modal-card edit-card">
+    <button class="modal-close-x" onclick="closePtModal()" aria-label="Tutup">✕</button>
     <h2>Tambah / Kemaskini Bekalan PT</h2>
     <div class="desktop-row">
       <div class="field-group"><label class="field-label">PT (jika baris baharu)</label><input type="text" class="field-input" id="pt-m-pt" placeholder="cth: BETONG / SIBU" style="text-transform:uppercase"></div>
